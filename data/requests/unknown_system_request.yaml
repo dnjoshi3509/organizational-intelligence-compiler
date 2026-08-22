@@ -1,0 +1,8 @@
+request:
+  id: req.unknown_system
+  account_id: acct.acme
+  text: "Add data from XYZ Data Source to the analytics platform."
+  system_refs:
+    - unresolved: XYZ Data Source
+  change_type: production_data_pipeline
+  requested_outcome: impact_assessment

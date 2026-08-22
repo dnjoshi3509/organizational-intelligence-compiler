@@ -1,0 +1,35 @@
+schema_version: "1.0"
+policies:
+  - id: pol.production_data_change
+    name: Production Data Change Policy
+    applies_to:
+      change_type: production_data_pipeline
+    requirements: [decision.architecture_review]
+    rationale: Production data pipeline changes require architecture review.
+  - id: pol.security_classification
+    name: Security Classification Policy
+    applies_to:
+      change_type: production_data_pipeline
+    requirements: [decision.security_classification]
+    rationale: Production data changes require data security classification.
+  - id: pol.approval_threshold
+    name: Change Approval Threshold
+    applies_to:
+      change_type: production_data_pipeline
+    threshold:
+      estimated_effort_hours: 40
+    requirements: [decision.executive_approval]
+    rationale: Changes above the defined effort threshold require executive approval.
+decision_rights:
+  - id: decision.architecture_review
+    name: Architecture Review
+    holder_role: role.enterprise_architect
+    holder_team: team.enterprise_architecture
+  - id: decision.security_classification
+    name: Security Classification
+    holder_role: role.security_lead
+    holder_team: team.enterprise_architecture
+  - id: decision.executive_approval
+    name: Executive Approval
+    holder_role: role.account_executive
+    holder_team: team.crm_platform

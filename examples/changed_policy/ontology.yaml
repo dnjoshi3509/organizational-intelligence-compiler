@@ -1,0 +1,16 @@
+schema_version: "1.0"
+entity_types:
+  - account
+  - contract
+  - system
+  - platform
+  - capability
+  - team
+  - person
+  - role
+relationship_types:
+  - uses
+  - owned_by
+  - has_capability
+  - member_of
+  - has_role

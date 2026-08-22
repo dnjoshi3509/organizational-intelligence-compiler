@@ -1,0 +1,9 @@
+request:
+  id: req.salesforce.analytics_change
+  account_id: acct.acme
+  text: "ACME wants to add Salesforce data to its existing analytics platform. It needs an impact assessment and an estimate."
+  system_refs:
+    - sys.salesforce
+    - sys.analytics_platform
+  change_type: production_data_pipeline
+  requested_outcome: impact_assessment_and_estimate

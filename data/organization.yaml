@@ -1,0 +1,157 @@
+schema_version: "1.0"
+enterprise:
+  id: ent.acme
+  name: ACME
+  description: Synthetic enterprise used for the Organizational Intelligence Compiler V1 demonstration.
+entities:
+  - id: acct.acme
+    type: account
+    name: ACME Analytics Account
+    attributes:
+      enterprise_id: ent.acme
+      account_executive_id: person.david_brown
+      contract_id: contract.acme.analytics
+  - id: contract.acme.analytics
+    type: contract
+    name: ACME Analytics Services
+    attributes:
+      account_id: acct.acme
+      status: active
+      commercial_model: managed_services
+  - id: team.crm_platform
+    type: team
+    name: CRM Platform Team
+    capabilities: [cap.crm, cap.data_integration]
+    description: Owns CRM-related platforms and integrations.
+  - id: team.data_engineering
+    type: team
+    name: Data Engineering Team
+    capabilities: [cap.data_engineering, cap.analytics]
+    description: Owns enterprise data engineering and analytics platform delivery.
+  - id: team.enterprise_architecture
+    type: team
+    name: Enterprise Architecture Team
+    capabilities: [cap.architecture]
+    description: Provides architecture governance and design review.
+  - id: person.john_smith
+    type: person
+    name: John Smith
+    team_id: team.crm_platform
+    role_id: role.crm_platform_lead
+  - id: person.mary_jones
+    type: person
+    name: Mary Jones
+    team_id: team.data_engineering
+    role_id: role.data_engineering_lead
+  - id: person.sarah_wilson
+    type: person
+    name: Sarah Wilson
+    team_id: team.enterprise_architecture
+    role_id: role.enterprise_architect
+  - id: person.david_brown
+    type: person
+    name: David Brown
+    team_id: team.crm_platform
+    role_id: role.account_executive
+  - id: person.lisa_patel
+    type: person
+    name: Lisa Patel
+    team_id: team.enterprise_architecture
+    role_id: role.security_lead
+  - id: role.crm_platform_lead
+    type: role
+    name: CRM Platform Lead
+  - id: role.data_engineering_lead
+    type: role
+    name: Data Engineering Lead
+  - id: role.enterprise_architect
+    type: role
+    name: Enterprise Architect
+  - id: role.account_executive
+    type: role
+    name: Account Executive
+  - id: role.security_lead
+    type: role
+    name: Security Lead
+  - id: cap.crm
+    type: capability
+    name: CRM
+  - id: cap.data_integration
+    type: capability
+    name: Data Integration
+  - id: cap.data_engineering
+    type: capability
+    name: Data Engineering
+  - id: cap.analytics
+    type: capability
+    name: Analytics
+  - id: cap.architecture
+    type: capability
+    name: Architecture
+  - id: cap.security
+    type: capability
+    name: Security
+  - id: sys.salesforce
+    type: system
+    name: Salesforce
+    owner_team: team.crm_platform
+    capabilities: [cap.crm, cap.data_integration]
+    attributes:
+      system_type: source_system
+  - id: sys.analytics_platform
+    type: platform
+    name: Analytics Platform
+    owner_team: team.data_engineering
+    capabilities: [cap.analytics, cap.data_engineering]
+    attributes:
+      system_type: analytics_platform
+  - id: sys.data_integration_platform
+    type: platform
+    name: Data Integration Platform
+    owner_team: team.data_engineering
+    capabilities: [cap.data_integration, cap.data_engineering]
+    attributes:
+      system_type: integration_platform
+relationships:
+  - source_id: acct.acme
+    type: uses
+    target_id: sys.salesforce
+  - source_id: acct.acme
+    type: uses
+    target_id: sys.analytics_platform
+  - source_id: sys.salesforce
+    type: owned_by
+    target_id: team.crm_platform
+  - source_id: sys.analytics_platform
+    type: owned_by
+    target_id: team.data_engineering
+  - source_id: team.crm_platform
+    type: has_capability
+    target_id: cap.crm
+  - source_id: team.crm_platform
+    type: has_capability
+    target_id: cap.data_integration
+  - source_id: team.data_engineering
+    type: has_capability
+    target_id: cap.data_engineering
+  - source_id: team.data_engineering
+    type: has_capability
+    target_id: cap.analytics
+  - source_id: team.enterprise_architecture
+    type: has_capability
+    target_id: cap.architecture
+  - source_id: person.john_smith
+    type: member_of
+    target_id: team.crm_platform
+  - source_id: person.mary_jones
+    type: member_of
+    target_id: team.data_engineering
+  - source_id: person.sarah_wilson
+    type: member_of
+    target_id: team.enterprise_architecture
+  - source_id: person.david_brown
+    type: member_of
+    target_id: team.crm_platform
+  - source_id: person.lisa_patel
+    type: member_of
+    target_id: team.enterprise_architecture
